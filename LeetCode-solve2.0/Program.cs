@@ -1,4 +1,7 @@
-﻿public class Program
+﻿using System.ComponentModel.DataAnnotations;
+using System.Linq;
+
+public class Program
 {
     public static void Main(string[] args)
     {
@@ -33,11 +36,11 @@
         #endregion
 
 
-        //Console.WriteLine(solution.LengthOfLongestSubstring("abcabcbb"));
-        //Console.WriteLine(solution.LengthOfLongestSubstring("bbbbb"));
-        //Console.WriteLine(solution.LengthOfLongestSubstring("pwwkew"));
+        //Console.WriteLine(solution.LengthOfLongestSubstring("abcabcbb")); ok
+        //Console.WriteLine(solution.LengthOfLongestSubstring("bbbbb")); ok
+        Console.WriteLine(solution.LengthOfLongestSubstring("pwwkew"));
         //Console.WriteLine(solution.LengthOfLongestSubstring(" "));
-        Console.WriteLine(solution.LengthOfLongestSubstring("dvdf"));
+        //Console.WriteLine(solution.LengthOfLongestSubstring("dvdf"));
 
 
     }
@@ -92,32 +95,33 @@ public class Solution
 
     public int LengthOfLongestSubstring(string s)
     {
-
-        List<char> chars = new List<char>();
-        List<char> result = new List<char>();
+        var seen = new Dictionary<char, int>();
+        int left = 0, maxLen = 0;
 
         // abc abc bb
 
-        foreach (char ch in s)
+        for (int right = 0; right< s.Length; right++)
         {
-            {
-                if (!chars.Contains(ch))
-                {
-                    chars.Add(ch);
-                }
+            var tmp0 = s[right];
+            var tmp1 = seen.ContainsKey(s[right]); 
+           
 
-                else
-                {
-                    //chars.RemoveAll(c => c == ch);
-                    result = result.Count > chars.Count ? result : new List<char>(chars);
-                    chars.Clear();
-                    chars.Add(ch);
-                }
+            if (seen.ContainsKey(s[right]) && seen[s[right]] >= left)
+            {
+                var tmp2 = seen[s[right]];
+                // move left pointer just after the last duplicate
+
+                left = seen[s[right]] + 1;
+             
             }
 
-            
+            seen[s[right]] = right;
+            maxLen = Math.Max(maxLen,  right - left+1);
+
+
         }
 
-        return result.Count > chars.Count ? result.Count : chars.Count;
+
+        return maxLen;
     }
 }
